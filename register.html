@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Реєстрація — MenuPlanner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header><nav id="navbar"></nav></header>
+
+  <main class="auth-container">
+    <h1>Реєстрація</h1>
+    <div id="error-box" class="error" hidden></div>
+
+    <form id="register-form">
+      <label>
+        Username
+        <input type="text" id="username" required>
+      </label>
+      <label>
+        Пароль
+        <input type="password" id="password" minlength="8" required>
+      </label>
+      <button type="submit">Створити акаунт</button>
+    </form>
+
+    <p>Вже є акаунт? <a href="login.html">Увійти</a></p>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
