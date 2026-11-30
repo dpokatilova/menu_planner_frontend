@@ -6,29 +6,29 @@ function getCurrentUser() {
   if (!payload) return null;
 
   return {
-    email: localStorage.getItem('user_email') || payload.email || 'Користувач',
+    username: localStorage.getItem('username') || payload.username || 'Користувач',
     role: localStorage.getItem('user_role') || payload.role || 'user',
   };
 }
 
-function saveSession(data, fallbackEmail = '') {
+function saveSession(data, fallbackUsername = '') {
   localStorage.setItem('access_token', data.access);
   if (data.refresh) {
     localStorage.setItem('refresh_token', data.refresh);
   }
 
   const payload = parseJwt(data.access);
-  const email = data.user?.email || payload?.email || fallbackEmail;
+  const username = data.user?.username || payload?.username || fallbackUsername;
   const role = data.user?.role || payload?.role || 'user';
 
-  localStorage.setItem('user_email', email);
+  localStorage.setItem('username', username);
   localStorage.setItem('user_role', role);
 }
 
 function logoutUser() {
   localStorage.removeItem('access_token');
   localStorage.removeItem('refresh_token');
-  localStorage.removeItem('user_email');
+  localStorage.removeItem('username');
   localStorage.removeItem('user_role');
   window.location.href = 'login.html';
 }
@@ -59,7 +59,7 @@ function renderNavbar() {
     }
 
     linksHtml += `
-      <span class="nav-user">${user.email} (${user.role})</span>
+      <span class="nav-user">${user.username} (${user.role})</span>
       <button id="logout-btn" type="button">Вийти</button>
     `;
   } else {
