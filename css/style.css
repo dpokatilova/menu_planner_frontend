@@ -58,7 +58,8 @@ form input {
   border-radius: 4px;
 }
 
-button {
+button,
+.btn-back {
   padding: 8px 14px;
   background: #0d6efd;
   color: #fff;
@@ -67,8 +68,14 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+button:hover,
+.btn-back:hover {
   background: #0b5ed7;
+}
+
+.btn-back {
+  display: inline-block;
+  text-decoration: none;
 }
 
 .error {
@@ -77,6 +84,11 @@ button:hover {
   padding: 10px;
   border-radius: 4px;
   margin-bottom: 14px;
+}
+
+#photo {
+  max-width: 400px;
+  height: auto;
 }
 
 #filters {
