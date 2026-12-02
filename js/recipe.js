@@ -2,6 +2,14 @@ function setStatus(text) {
   document.getElementById('status').textContent = text;
 }
 
+const UNIT_LABELS = { g: 'г', ml: 'мл', pcs: 'шт' };
+
+function formatAmount(amount, unit) {
+  const number = Number(amount);
+  const pretty = Number.isInteger(number) ? number : number.toFixed(2);
+  return `${pretty} ${UNIT_LABELS[unit] || unit}`;
+}
+
 function renderRecipe(recipe) {
   document.getElementById('title').textContent = recipe.title;
 
@@ -41,7 +49,7 @@ function renderRecipe(recipe) {
     recipe.ingredients.forEach((ingredient) => {
       const item = document.createElement('li');
       item.textContent =
-        `${ingredient.product} — ${ingredient.amount} ${ingredient.unit}`;
+        `${ingredient.product} - ${formatAmount(ingredient.amount, ingredient.unit)}`;
       list.append(item);
     });
   }
