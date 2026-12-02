@@ -91,6 +91,28 @@ button:hover,
   height: auto;
 }
 
+#menu-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+#menu-table td {
+  border: 1px solid #ddd;
+  padding: 0.5rem;
+  font-size: 0.9rem;
+}
+
+#menu-table tr:first-child td {
+  font-weight: bold;
+  background: #f5f5f5;
+}
+
+#add-form {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
 #filters {
   display: flex;
   flex-wrap: wrap;
