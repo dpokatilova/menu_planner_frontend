@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Мої рецепти — MenuPlanner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header><nav id="navbar"></nav></header>
+
+  <main>
+    <h1>Мої рецепти</h1>
+
+    <section>
+      <h2 id="form-title">Запропонувати рецепт</h2>
+      <p id="form-status"></p>
+
+      <form id="recipe-form">
+        <label>Назва
+          <input type="text" id="title" required maxlength="200">
+        </label>
+
+        <label>Короткий опис
+          <textarea id="description" rows="2"></textarea>
+        </label>
+
+        <label>Приготування
+          <textarea id="instructions" rows="5"></textarea>
+        </label>
+
+        <label>Час приготування, хв
+          <input type="number" id="cooking_time_min" min="1" required>
+        </label>
+
+        <label>Калорійність
+          <input type="number" id="calories" min="1" required>
+        </label>
+
+        <label>Порцій
+          <input type="number" id="servings" min="1" value="1" required>
+        </label>
+
+        <fieldset id="categories">
+          <legend>Категорії (хоча б одна)</legend>
+        </fieldset>
+
+        <fieldset id="diet_tags">
+          <legend>Обмеження в харчуванні</legend>
+        </fieldset>
+
+        <fieldset>
+          <legend>Інгредієнти</legend>
+          <div id="ingredients"></div>
+          <button type="button" id="add-ingredient">Додати інгредієнт</button>
+        </fieldset>
+
+        <p>
+          <button type="submit" id="submit-btn">Надіслати на перевірку</button>
+          <button type="button" id="cancel-btn" hidden>Скасувати редагування</button>
+        </p>
+      </form>
+    </section>
+
+    <section>
+      <h2>Надіслані рецепти</h2>
+      <p id="list-status"></p>
+      <div id="my-list"></div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/my-recipes.js"></script>
+</body>
+</html>
