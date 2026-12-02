@@ -109,10 +109,12 @@ button:hover,
 }
 
 #add-form {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  align-items: center;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
 #filters {
   display: flex;
   flex-wrap: wrap;
@@ -154,4 +156,25 @@ button:hover,
   display: inline-block;
   margin: 0;
   flex: none;
+}
+
+.ingredient-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+#categories label,
+#diet_tags label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: normal;
+  margin-right: 0.75rem;
+}
+
+#recipe-form fieldset {
+  margin: 0.75rem 0;
+  padding: 0.5rem 0.75rem;
 }
