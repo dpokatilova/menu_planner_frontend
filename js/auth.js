@@ -66,7 +66,7 @@ function renderNavbar() {
     }
 
     linksHtml += `
-      <span class="nav-user">${user.name} (${user.role})</span>
+      <span class="nav-user"></span>
       <button id="logout-btn" type="button">Вийти</button>
     `;
   } else {
@@ -77,6 +77,11 @@ function renderNavbar() {
   }
 
   navContainer.innerHTML = linksHtml;
+
+  const userBox = navContainer.querySelector('.nav-user');
+  if (userBox && user) {
+    userBox.textContent = `${user.name} (${user.role})`;
+  }
 
   const logoutBtn = document.getElementById('logout-btn');
   if (logoutBtn) {
