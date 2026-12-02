@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Каталог рецептів — MenuPlanner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header><nav id="navbar"></nav></header>
+
+  <main>
+    <h1>Каталог рецептів</h1>
+
+    <form id="filters">
+      <input type="search" id="search" placeholder="Пошук за назвою" aria-label="Пошук за назвою">
+      <select id="category" aria-label="Категорія"><option value="">Усі категорії</option></select>
+      <fieldset id="diet_tags">
+        <legend>Обмеження в харчуванні</legend>
+      </fieldset>
+      <input type="number" id="max_time" placeholder="Час, хв" min="1" aria-label="Максимальний час приготування">
+      <input type="number" id="max_calories" placeholder="Калорії" min="1" aria-label="Максимальна калорійність">
+      <select id="ordering" aria-label="Сортування">
+        <option value="-created_at">За датою публікації: спочатку нові</option>
+        <option value="created_at">За датою публікації: спочатку старі</option>
+        <option value="cooking_time_min">Час приготування: від меншого</option>
+        <option value="-cooking_time_min">Час приготування: від більшого</option>
+        <option value="calories">Калорійність: від меншої</option>
+        <option value="-calories">Калорійність: від більшої</option>
+      </select>
+      <button type="submit">Знайти</button>
+      <button type="button" id="reset">Скинути</button>
+    </form>
+
+    <p id="status"></p>
+    <div id="recipes"></div>
+
+    <div id="pagination">
+      <button id="prev" type="button" disabled>Назад</button>
+      <span id="page-info"></span>
+      <button id="next" type="button" disabled>Далі</button>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>
