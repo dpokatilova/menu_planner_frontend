@@ -111,7 +111,13 @@ document.getElementById('ai-form').addEventListener('submit', async (event) => {
     }
 
     setStatus('');
-    document.getElementById('disclaimer').textContent = data.disclaimer || '';
+    const disclaimerEl = document.getElementById('disclaimer');
+    if (data.ai_used === false) {
+      disclaimerEl.textContent =
+        'AI зараз недоступний, показано рецепти за фільтрами.';
+    } else {
+      disclaimerEl.textContent = data.disclaimer || '';
+    }
 
     if (!data.recipes || data.recipes.length === 0) {
       setStatus('Підходящих рецептів у каталозі не знайдено.');

@@ -246,7 +246,7 @@ document.getElementById('leftovers-btn').addEventListener('click', async () => {
         row.suggestions.forEach((recipe, index) => {
           if (index > 0) sub.append(', ');
           const link = document.createElement('a');
-          link.href = `recipe.html?id=${recipe.id}`;
+          link.href = `recipe.html?id=${recipe.recipe_id}`;
           link.textContent = recipe.title;
           sub.append(link);
         });
