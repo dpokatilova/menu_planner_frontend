@@ -46,6 +46,7 @@ async function openMenu(id) {
     `Тиждень з ${currentMenu.week_start}`;
   setStatus('menu-status', '');
   document.getElementById('shopping').hidden = true;
+  document.getElementById('leftovers').hidden = true;
 
   fillDays();
   renderTable();
@@ -214,4 +215,47 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('week-start').value = nextMonday();
   void fillRecipes();
   void loadMenus();
+});
+
+document.getElementById('leftovers-btn').addEventListener('click', async () => {
+  const res = await apiFetch(`/menus/${currentMenu.id}/leftovers/`);
+  if (!res.ok) {
+    setStatus('menu-status', 'Не вдалося розрахувати залишки продуктів.');
+    return;
+  }
+  const data = await res.json();
+
+  const list = document.getElementById('leftovers-list');
+  list.textContent = '';
+
+  if (!data.leftovers || data.leftovers.length === 0) {
+    const item = document.createElement('li');
+    item.textContent = 'Залишків не буде — усі куплені упаковки витратяться повністю.';
+    list.append(item);
+  } else {
+    data.leftovers.forEach((row) => {
+      const item = document.createElement('li');
+      const name = row.product_name || row.name;
+      const line = document.createElement('strong');
+      line.textContent = `${name} — залишиться ${formatAmount(row.leftover, row.unit)}`;
+      item.append(line);
+
+      if (row.suggestions && row.suggestions.length > 0) {
+        const sub = document.createElement('div');
+        sub.textContent = 'Що можна приготувати із залишку: ';
+        row.suggestions.forEach((recipe, index) => {
+          if (index > 0) sub.append(', ');
+          const link = document.createElement('a');
+          link.href = `recipe.html?id=${recipe.id}`;
+          link.textContent = recipe.title;
+          sub.append(link);
+        });
+        item.append(sub);
+      }
+
+      list.append(item);
+    });
+  }
+
+  document.getElementById('leftovers').hidden = false;
 });
