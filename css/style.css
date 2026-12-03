@@ -1,148 +1,177 @@
+:root {
+  --bg: #fdf8ee;
+  --surface: #fffdf7;
+  --border: #e6dcc6;
+  --text: #3a3226;
+  --muted: #7a6f5d;
+  --green: #4a7c59;
+  --green-dark: #3b6548;
+  --yellow: #e8b64c;
+  --yellow-soft: #f6e6bf;
+  --danger: #b3503f;
+  --radius: 12px;
+}
+
 * {
   box-sizing: border-box;
-  font-family: system-ui, -apple-system, sans-serif;
 }
 
 body {
   margin: 0;
-  background: #f8f9fa;
-  color: #212529;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  font-family: inherit;
+  line-height: 1.2;
+  margin: 0 0 0.6rem;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.4rem; margin-top: 2rem; }
+h3 { font-size: 1.1rem; }
+
+a {
+  color: var(--green-dark);
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
 }
 
 header {
-  background: #fff;
-  border-bottom: 1px solid #dee2e6;
-  padding: 12px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 #navbar {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  max-width: 1100px;
+  max-width: 1000px;
   margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
 }
 
 #navbar a {
   text-decoration: none;
-  color: #0d6efd;
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+#navbar a:hover {
+  color: var(--green);
 }
 
 .nav-user {
   margin-left: auto;
+  color: var(--muted);
   font-size: 0.9rem;
-  color: #6c757d;
-}
-
-.auth-container {
-  max-width: 400px;
-  margin: 48px auto;
-  background: #fff;
-  padding: 24px;
-  border-radius: 8px;
-  border: 1px solid #dee2e6;
-}
-
-form label {
-  display: block;
-  margin-bottom: 14px;
-  font-weight: 500;
-}
-
-form input {
-  width: 100%;
-  padding: 8px 10px;
-  margin-top: 4px;
-  border: 1px solid #ced4da;
-  border-radius: 4px;
 }
 
 button,
 .btn-back {
-  padding: 8px 14px;
-  background: #0d6efd;
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  background: var(--green);
   color: #fff;
   border: none;
-  border-radius: 4px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
 }
 
 button:hover,
 .btn-back:hover {
-  background: #0b5ed7;
+  background: var(--green-dark);
 }
 
-.btn-back {
-  display: inline-block;
-  text-decoration: none;
+button[type="button"]:not(#submit-btn):not(#save-btn) {
+  background: var(--yellow-soft);
+  color: var(--text);
 }
 
-.error {
-  background: #f8d7da;
-  color: #842029;
-  padding: 10px;
-  border-radius: 4px;
-  margin-bottom: 14px;
+button[type="button"]:not(#submit-btn):not(#save-btn):hover {
+  background: var(--yellow);
 }
 
-#photo {
-  max-width: 400px;
-  height: auto;
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
 }
 
-#menu-table {
-  border-collapse: collapse;
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--yellow);
+  outline-offset: 1px;
+}
+
+textarea {
   width: 100%;
-  margin: 1rem 0;
+  resize: vertical;
 }
 
-#menu-table td {
-  border: 1px solid #ddd;
-  padding: 0.5rem;
+label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
   font-size: 0.9rem;
 }
 
-#menu-table tr:first-child td {
-  font-weight: bold;
-  background: #f5f5f5;
+label input[type="text"],
+label input[type="number"],
+label input[type="password"],
+label textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  font-weight: 400;
 }
 
-#add-form {
-    display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-    align-items: center;
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+}
+
+legend {
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0 0.4rem;
 }
 
 #filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.6rem;
   align-items: center;
-  margin-bottom: 1rem;
-}
-
-#diet_tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  align-items: center;
-  border: 1px solid #ccc;
-  padding: 0.5rem 0.75rem;
-}
-
-#diet_tags legend {
-  font-size: 0.9rem;
-  padding: 0 0.3rem;
-}
-
-#diet_tags label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-weight: normal;
-  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1.25rem;
 }
 
 #filters input,
@@ -151,11 +180,159 @@ button:hover,
   display: inline-block;
 }
 
-#diet_tags input[type="checkbox"] {
+#diet_tags,
+#categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+#diet_tags label,
+#categories label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 400;
+  margin: 0;
+  padding: 0.25rem 0.7rem;
+  background: var(--yellow-soft);
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+#diet_tags input[type="checkbox"],
+#categories input[type="checkbox"] {
   width: auto;
   display: inline-block;
   margin: 0;
-  flex: none;
+  accent-color: var(--green);
+}
+
+#recipes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(58, 50, 38, 0.08);
+}
+
+.card h2,
+.card h3 {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
+.card h2 a {
+  text-decoration: none;
+}
+
+.card p {
+  margin: 0.3rem 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+#pagination {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+#page-info {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+button:disabled {
+  background: var(--border);
+  color: var(--muted);
+  cursor: default;
+}
+
+#photo {
+  max-width: 420px;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  margin: 0.5rem 0 1rem;
+}
+
+#ingredients li {
+  margin-bottom: 0.3rem;
+}
+
+#menu-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+#menu-table td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.7rem;
+  font-size: 0.88rem;
+  vertical-align: top;
+}
+
+#menu-table tr:first-child td {
+  background: var(--yellow-soft);
+  font-weight: 600;
+}
+
+#menu-table td:first-child {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#menu-table button {
+  padding: 0 0.4rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  border-radius: 6px;
+}
+
+#add-form {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+#menu-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+#shopping {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
 }
 
 .ingredient-row {
@@ -165,16 +342,35 @@ button:hover,
   margin-bottom: 0.5rem;
 }
 
-#categories label,
-#diet_tags label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-weight: normal;
-  margin-right: 0.75rem;
+#my-list {
+  display: grid;
+  gap: 0.85rem;
 }
 
-#recipe-form fieldset {
-  margin: 0.75rem 0;
-  padding: 0.5rem 0.75rem;
+.auth-container {
+  max-width: 380px;
+  margin: 3rem auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+
+.error,
+#error-box {
+  background: #fae6e2;
+  border: 1px solid #e8c0b8;
+  color: var(--danger);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 1rem;
+}
+
+#status,
+#form-status,
+#list-status,
+#menu-status,
+#create-status {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
