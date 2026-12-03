@@ -275,8 +275,14 @@ button:disabled {
   margin-bottom: 0.3rem;
 }
 
-#menu-table {
-  border-collapse: collapse;
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--yellow);
+  outline-offset: 1px;
+}
+
+textarea {
   width: 100%;
   margin: 1rem 0;
   background: var(--surface);
